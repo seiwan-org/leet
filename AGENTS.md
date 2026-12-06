@@ -11,6 +11,7 @@ LeetCode・NeetCode の問題を解いて学ぶ。置き場所はトップフォ
 | `problems/` | 各自の作業場。問題文・方針・解答・AI 講評 | 管理しない（`.gitignore`） |
 | [solutions/](solutions/README.md) | 昇格した解法。残す価値のある学びだけ | 管理する |
 | [notes/](notes/README.md) | 問題をまたいで使う共通ノート | 管理する |
+| `neetcode-submissions/` | NeetCode の提出コード（GitHub Sync が自動 push） | サブモジュール。手で編集・コミットしない |
 
 **解答言語は Python に固定。** 講評・解説・ノートのコード例もすべて Python で書く（他言語との比較は求められたときだけ）。理由: 言語をまたぐと比較の話が増え、アルゴリズムの学びがぼやける。
 
@@ -24,6 +25,12 @@ LeetCode・NeetCode の問題を解いて学ぶ。置き場所はトップフォ
 | 方針・解答に講評を書く | [leet-review スキル](.claude/skills/leet-review/SKILL.md) |
 | `solutions/` へ昇格する・書き足す | [solutions/AGENTS.md](solutions/AGENTS.md)、[leet-promote スキル](.claude/skills/leet-promote/SKILL.md) |
 | ノートを書く | 下の「notes/ の書き方」、[notes/README.md](notes/README.md)「ノートの書き方」 |
+
+## neetcode-submissions/（サブモジュール）
+
+- NeetCode の GitHub Sync が [fdshg693/neetcode-submissions](https://github.com/fdshg693/neetcode-submissions) へ自動で push する。中のファイルは編集・コミットしない。理由: 手で足したコミットは Sync の push と衝突する。
+- 最新を取り込むときは `git submodule update --remote neetcode-submissions` で参照を進め、leet でコミットする。
+- 講評・昇格の材料として読むのはよい。昇格先は `solutions/`（書き直し。共通ベースライン 4）。
 
 ## problems/（Git 外の作業場）
 

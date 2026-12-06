@@ -7,6 +7,7 @@ LeetCode（<https://leetcode.com>）・NeetCode の問題を Python で解いて
 | `problems/` | 各自の作業場。問題文・方針・解答・AI 講評 | 管理しない |
 | [solutions/](solutions/README.md) | 昇格した解法。着眼点・解法の比較・落とし穴と解法コード | 管理する |
 | [notes/](notes/README.md) | 問題をまたいで使う共通ノート（Python の書き方・典型パターン・アルゴリズム） | 管理する |
+| `neetcode-submissions/` | NeetCode の提出コード。NeetCode の GitHub Sync が自動で push する（[fdshg693/neetcode-submissions](https://github.com/fdshg693/neetcode-submissions)） | サブモジュール |
 
 ## 学習の流れ
 
