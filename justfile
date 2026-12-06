@@ -10,11 +10,15 @@ lc slug_or_url *args:
 mermaid *args:
     uv run .claude/skills/diagram/scripts/check_mermaid.py {{args}}
 
-# NeetCode の提出を problems/log.csv に取り込む（README「解答記録」）。最新の提出を取ってから行を足す
+# NeetCode の提出を problems/log.csv に取り込む（README「解答記録」・neetcode スキルの submissions.md）。最新の提出を取ってから行を足す
 log-sync *args:
     git submodule update --remote neetcode-submissions
-    uv run tools/neetlog.py sync {{args}}
+    uv run .claude/skills/neetcode/scripts/neetlog.py sync {{args}}
 
 # 記入待ちの行と、復習日が来た問題を出す
 log-due:
-    uv run tools/neetlog.py due
+    uv run .claude/skills/neetcode/scripts/neetlog.py due
+
+# NeetCode の問題を取得して problems/nc-{slug}/ を作る（.claude/skills/neetcode/fetch.md）
+nc slug_or_url *args:
+    uv run .claude/skills/neetcode/scripts/fetch.py {{slug_or_url}} -o problems {{args}}

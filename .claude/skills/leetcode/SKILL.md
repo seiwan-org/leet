@@ -22,4 +22,4 @@ LeetCode の問題を取得し、`problems/{id}/`（Git 外の作業場）の作
 | 方針・解答に講評を書く | [review.md](review.md) |
 | `solutions/` へ昇格する・書き足す | [promote.md](promote.md)、[solutions/AGENTS.md](../../../solutions/AGENTS.md) |
 
-NeetCode の問題（`problems/nc-*`・neetcode.io の URL）と提出は neetcode スキルで扱う。
+NeetCode の問題（`problems/nc-*`・neetcode.io の URL）と提出は [neetcode スキル](../neetcode/SKILL.md)で扱う。

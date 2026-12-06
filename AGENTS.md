@@ -22,7 +22,9 @@ LeetCode・NeetCode の問題を解いて学ぶ。置き場所はトップフォ
 | 作業 | 読むもの |
 | --- | --- |
 | LeetCode の問題を取得する | [leetcode スキルの fetch.md](.claude/skills/leetcode/fetch.md)（`just lc {slug}`） |
-| 方針・解答に講評を書く | [leetcode スキルの review.md](.claude/skills/leetcode/review.md) |
+| NeetCode の問題を取得する | [neetcode スキルの fetch.md](.claude/skills/neetcode/fetch.md)（`just nc {slug}`） |
+| NeetCode の提出を取り込む・解答記録・復習日 | [neetcode スキルの submissions.md](.claude/skills/neetcode/submissions.md)（`just log-sync`・`just log-due`） |
+| 方針・解答に講評を書く | [leetcode スキルの review.md](.claude/skills/leetcode/review.md)。NeetCode の問題・提出は [neetcode スキルの SKILL.md](.claude/skills/neetcode/SKILL.md)「講評・昇格の差分」も |
 | `solutions/` へ昇格する・書き足す | [solutions/AGENTS.md](solutions/AGENTS.md)、[leetcode スキルの promote.md](.claude/skills/leetcode/promote.md) |
 | ノートを書く | 下の「notes/ の書き方」、[notes/README.md](notes/README.md)「ノートの書き方」 |
 
@@ -33,9 +35,9 @@ LeetCode・NeetCode の問題を解いて学ぶ。置き場所はトップフォ
 - 講評・昇格の材料として読むのはよい。昇格先は `solutions/`（書き直し。共通ベースライン 4）。
 - Sync の README は NeetCode が生成するので、設定手順などはそこに書かず leet の README「解答記録」に書く。
 
-## 解答記録（problems/log.csv・tools/neetlog.py）
+## 解答記録（problems/log.csv・neetcode スキルの neetlog.py）
 
-- 列・復習間隔・NeetCode の設定は README「解答記録」が正本。変えたら `tools/neetlog.py` も同じコミットで直す
+- 列・復習間隔・NeetCode の設定は README「解答記録」が正本。変えたら `.claude/skills/neetcode/scripts/neetlog.py` も同じコミットで直す
 - `problems/log.csv` は各自の記録（Git 外）。手で書いた列（`minutes`・`help`・`confidence`・`next_review`・`note`）は依頼がない限り書き換えない。行を足すのは `just log-sync` に任せる
 - 講評や復習の相談を受けたら `just log-due` の結果と `note` を材料にしてよい
 
@@ -47,15 +49,6 @@ LeetCode・NeetCode の問題を解いて学ぶ。置き場所はトップフォ
   - `solution-{名前}.py` — 最終コード。解き方ごとに 1 ファイル（例: `solution-1.py`, `solution-hashmap.py`）。末尾のコメントブロックが「AI 講評」欄
 - Git 管理のファイル（`solutions/`・`notes/`・README など）から `problems/` へリンクしない。理由: ほかの人の環境ではリンク切れになる。問題へは URL か `solutions/` でリンクする。
 - `problems/` のファイルは依頼がない限り消さない。昇格した後も残す。
-
-## NeetCode の問題の取得（neetcode スキルへ移すまでの記録）
-
-LeetCode の問題の取得は [leetcode スキルの fetch.md](.claude/skills/leetcode/fetch.md)。NeetCode の取得は neetcode スキルに移す作業中で、今は取得スクリプトが無い（旧 `leet2md.py` は git の履歴にある）。
-
-- NeetCode は非公式 API（`https://neetcode.io/api/getProblemMetadataFunctionHttp`、body は `{"data": {"problemId": slug}}`）で取得し、LeetCode の `question` と同じ形の dict に揃えている
-  - 説明文は最初から Markdown（`contentMarkdown`）。末尾の `<details>` からヒントと推奨計算量を抜き出し、残りの HTML は捨てる
-  - 問題番号がないので、フォルダ名は `nc-{スラッグ}`（例: `problems/nc-two-integer-sum/`）
-  - NeetCode のスラッグは LeetCode と別物（例: `two-integer-sum` = LeetCode の `two-sum`）
 
 ## notes/ の書き方
 

@@ -13,8 +13,8 @@ confidence are not recorded anywhere, so this script keeps them in a CSV:
     due   List problems to fill in and problems due for review.
 
 Usage:
-    uv run tools/neetlog.py sync [--repo PATH] [--log PATH] [--all-status]
-    uv run tools/neetlog.py due  [--log PATH]
+    uv run .claude/skills/neetcode/scripts/neetlog.py [--log PATH] sync [--repo PATH] [--all-status]
+    uv run .claude/skills/neetcode/scripts/neetlog.py [--log PATH] due
 
 The rules (columns, review intervals, NeetCode settings) are written in README.md
 ("解答記録"). When they change there, change this script too.
@@ -27,7 +27,11 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+# leet のルート。cwd や置き場所の深さに依らず、このスクリプトを含むリポジトリにする
+ROOT = Path(subprocess.run(
+    ["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "--show-toplevel"],
+    capture_output=True, text=True, encoding="utf-8", check=True,
+).stdout.strip())
 DEFAULT_REPO = ROOT / "neetcode-submissions"
 DEFAULT_LOG = ROOT / "problems" / "log.csv"
 
