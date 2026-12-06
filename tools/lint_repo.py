@@ -23,9 +23,10 @@ Checks:
     - every solution is listed in solutions/README.md
     - notes/{分類}/{topic}.md: 分類 is python / patterns / algorithms, kebab-case names,
       frontmatter authors / created / updated, listed in notes/README.md
-    - relative Markdown links resolve (root *.md, solutions/, notes/) and never point into problems/
+    - relative Markdown links resolve (root *.md, solutions/, notes/, and the *.md of the repo's own
+      skills .claude/skills/leetcode/ and neetcode/) and never point into problems/
 
-`problems/`, `temp/` and `.claude/` are not checked.
+`problems/`, `temp/` and the rest of `.claude/` are not checked.
 Problems are printed as `path:line: message`.
 Exit code 1 if any error. `--strict` also fails on warnings.
 """
@@ -52,6 +53,8 @@ DIFFICULTIES = {"Easy", "Medium", "Hard"}
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 INLINE_CODE_RE = re.compile(r"`[^`]*`")
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
+# リンクを検査するこのリポジトリ用のスキル（既製・コピーしたスキルは対象外）
+LINKED_SKILLS = (".claude/skills/leetcode", ".claude/skills/neetcode")
 
 
 class Linter:
@@ -203,8 +206,8 @@ class Linter:
     def check_links(self):
         problems = (self.root / "problems").resolve()
         files = sorted(self.root.glob("*.md"))
-        for top in ("solutions", "notes"):
-            files += sorted((self.root / top).rglob("*.md"))
+        for top in ("solutions", "notes") + LINKED_SKILLS:
+            files += sorted((self.root / top).rglob("*.md"))  # まだ無いフォルダは空になるだけ
         for path in files:
             in_fence = False
             for no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):

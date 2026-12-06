@@ -21,9 +21,9 @@ LeetCode・NeetCode の問題を解いて学ぶ。置き場所はトップフォ
 
 | 作業 | 読むもの |
 | --- | --- |
-| 問題を取得する | 下の「leet2md.py」 |
-| 方針・解答に講評を書く | [leet-review スキル](.claude/skills/leet-review/SKILL.md) |
-| `solutions/` へ昇格する・書き足す | [solutions/AGENTS.md](solutions/AGENTS.md)、[leet-promote スキル](.claude/skills/leet-promote/SKILL.md) |
+| LeetCode の問題を取得する | [leetcode スキルの fetch.md](.claude/skills/leetcode/fetch.md)（`just lc {slug}`） |
+| 方針・解答に講評を書く | [leetcode スキルの review.md](.claude/skills/leetcode/review.md) |
+| `solutions/` へ昇格する・書き足す | [solutions/AGENTS.md](solutions/AGENTS.md)、[leetcode スキルの promote.md](.claude/skills/leetcode/promote.md) |
 | ノートを書く | 下の「notes/ の書き方」、[notes/README.md](notes/README.md)「ノートの書き方」 |
 
 ## neetcode-submissions/（サブモジュール）
@@ -48,26 +48,14 @@ LeetCode・NeetCode の問題を解いて学ぶ。置き場所はトップフォ
 - Git 管理のファイル（`solutions/`・`notes/`・README など）から `problems/` へリンクしない。理由: ほかの人の環境ではリンク切れになる。問題へは URL か `solutions/` でリンクする。
 - `problems/` のファイルは依頼がない限り消さない。昇格した後も残す。
 
-## leet2md.py
+## NeetCode の問題の取得（neetcode スキルへ移すまでの記録）
 
-```sh
-uv run leet2md.py https://leetcode.com/problems/two-sum/            # 標準出力
-uv run leet2md.py two-sum -o problems                               # 学習用フォルダを作成（既定 python3）
-uv run leet2md.py two-sum -o problems --lang cpp                    # 解答ファイルの言語を指定
-uv run leet2md.py two-sum -o problems --solution hashmap            # 解答ファイルを追加
-uv run leet2md.py https://neetcode.io/problems/two-integer-sum -o problems  # NeetCode の問題
-uv run leet2md.py two-integer-sum --neetcode -o problems            # NeetCode をスラッグで指定
-```
+LeetCode の問題の取得は [leetcode スキルの fetch.md](.claude/skills/leetcode/fetch.md)。NeetCode の取得は neetcode スキルに移す作業中で、今は取得スクリプトが無い（旧 `leet2md.py` は git の履歴にある）。
 
-- 依存は PEP 723 のインラインメタデータ（スクリプト先頭）で管理しているので、`uv run` で実行する。依存を追加するときもそこに書く
-- 問題文は非公式の GraphQL API（`https://leetcode.com/graphql`）の `question(titleSlug)` で取得し、`markdownify` で HTML から Markdown に変換している
-- `markdownify` に渡す前に `<sup>` / `<sub>` を `^` / `_` に置き換えている（そのままだと `10^4` が `104` になるため）
-- 有料会員限定の問題は `content` が null で返ってくる
 - NeetCode は非公式 API（`https://neetcode.io/api/getProblemMetadataFunctionHttp`、body は `{"data": {"problemId": slug}}`）で取得し、LeetCode の `question` と同じ形の dict に揃えている
   - 説明文は最初から Markdown（`contentMarkdown`）。末尾の `<details>` からヒントと推奨計算量を抜き出し、残りの HTML は捨てる
   - 問題番号がないので、フォルダ名は `nc-{スラッグ}`（例: `problems/nc-two-integer-sum/`）
   - NeetCode のスラッグは LeetCode と別物（例: `two-integer-sum` = LeetCode の `two-sum`）
-- `-o` 指定時、既存ファイルは上書きしない（ユーザーの解答・メモを守るため）
 
 ## notes/ の書き方
 
@@ -90,7 +78,7 @@ uv run leet2md.py two-integer-sum --neetcode -o problems            # NeetCode �
 
 - 依頼者以外が書いたものの扱いは共通ベースライン 3。
 - `temp/` は参照専用。編集しない。
-- 問題文を Git 管理のファイルに貼らない。理由: 第三者の著作物で、`leet2md.py` でいつでも取得できる。
+- 問題文を Git 管理のファイルに貼らない。理由: 第三者の著作物で、取得スクリプト（leetcode・neetcode スキル）でいつでも取得できる。
 
 ## 環境
 
@@ -118,5 +106,5 @@ concepts・design・leet・zenn の4リポジトリで同じ文面を置く。�
 | 2. 個人の作業場 | `problems/`（`.gitignore`。講評もここに書くので Git に入らない） |
 | 2. `temp/` | 参照用の持ち込み置き場・生成物。編集しない |
 | 3. 作成者 | `solutions/{id}/README.md`（[solutions/AGENTS.md](solutions/AGENTS.md)）と `notes/` の各ノートに `authors`・`created`・`updated` |
-| 4. 昇格 | `problems/{id}/` → `solutions/{id}/`（[leet-promote スキル](.claude/skills/leet-promote/SKILL.md)） |
-| 5. AI フィードバック | `problems/` の各ファイル末尾の「AI 講評」欄（[leet-review スキル](.claude/skills/leet-review/SKILL.md)） |
+| 4. 昇格 | `problems/{id}/` → `solutions/{id}/`（[leetcode スキルの promote.md](.claude/skills/leetcode/promote.md)） |
+| 5. AI フィードバック | `problems/` の各ファイル末尾の「AI 講評」欄（[leetcode スキルの review.md](.claude/skills/leetcode/review.md)） |

@@ -1,18 +1,8 @@
----
-name: leet-promote
-# 規約の正本: solutions/AGENTS.md（昇格の基準・置き方・frontmatter・本文の見出し）。このファイルには手順と判断だけを書く
-# 対になるスキル: leet-review（problems/ の作業への講評）
-description: Promotes a solved problem from the personal, untracked problems/{id}/ workspace into the tracked solutions/{id}/ folder — rewriting the learner's approach, code and AI feedback into a best-practice note (key insight, solution comparison, pitfalls with counterexamples) and clean solution files, then updating solutions/README.md and the related-problem links in notes/. Use when asked to "昇格して", "solutions に残して", "ベストプラクティスとしてまとめて", or to save a solved problem's lessons for others.
----
+<!-- 規約の正本: solutions/AGENTS.md（昇格の基準・置き方・frontmatter・本文の見出し）。このファイルには手順と判断だけを書く。今日・書いた人は SKILL.md の起動時の情報 -->
 
-# leet-promote
+# 昇格する（leetcode スキル）
 
 `problems/{id}/`（Git 外）から `solutions/{id}/`（Git 管理）へ、残す価値のある学びを書き直して移す。規約は [solutions/AGENTS.md](../../../solutions/AGENTS.md) が正本。書く前に必ず読む。
-
-## 起動時の情報
-
-- 今日: !`date +%Y-%m-%d`
-- 書いた人（git の user.name）: !`git config user.name`
 
 ## 手順
 

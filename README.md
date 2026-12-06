@@ -14,7 +14,7 @@ LeetCode（<https://leetcode.com>）・NeetCode の問題を Python で解いて
 1. 問題を取得してフォルダを作る
 
    ```sh
-   uv run leet2md.py https://leetcode.com/problems/two-sum/ -o problems
+   just lc https://leetcode.com/problems/two-sum/
    ```
 
 2. `problem.md` で問題を読む
@@ -22,11 +22,11 @@ LeetCode（<https://leetcode.com>）・NeetCode の問題を Python で解いて
 4. `solution-1.py` にコードを書く。別の解き方を試すときは解答ファイルを追加する
 
    ```sh
-   uv run leet2md.py two-sum -o problems --solution hashmap
+   just lc two-sum --solution hashmap
    ```
 
-5. AI に講評を頼む（`leet-review` スキル）。各ファイル末尾の「AI 講評」欄に追記してもらう
-6. 残す価値がある解法は `solutions/` へ昇格する（`leet-promote` スキル）。問題文は入れず、学びを書き直して置く
+5. AI に講評を頼む（`leetcode` スキル）。各ファイル末尾の「AI 講評」欄に追記してもらう
+6. 残す価値がある解法は `solutions/` へ昇格する（`leetcode` スキル）。問題文は入れず、学びを書き直して置く
 7. 問題をまたいで使える知識（Python の書き方・解き方のパターン・アルゴリズムの仕組み）は [notes/](notes/README.md) にまとめる
 8. NeetCode で解いたら、結果・所要時間・自信度を記録して復習日を決める（下の「解答記録」）
 
@@ -109,10 +109,9 @@ just lint      # solutions/・notes/ の frontmatter・一覧・リンク、prob
 
 | スキル | 用途 | 前提条件 |
 | --- | --- | --- |
-| `leet-review` | `problems/` の方針・解答に講評を書く | なし |
-| `leet-promote` | `problems/` の問題を `solutions/` へ昇格する | なし |
+| `leetcode` | LeetCode の問題の取得（`just lc`）、`problems/` の方針・解答への講評、`solutions/` への昇格 | uv |
 | `web-lookup` | Web 検索・公式ドキュメント・ライブラリ API・既知 URL の本文取得 | uv。検索先によっては API キー（使う人だけ用意する） |
 | `diagram` | 図の形式の選び方と Mermaid の書き方。`just mermaid` で描画を検査する | 検査を使うときだけ uv・pnpm・Chrome |
 
-- `web-lookup` は seiwan が skill-tools で入れてコミットしている既製スキル。更新も seiwan 側で行う（`.skill-tools/` はローカルの絶対パスを含むためコミットしない）。`diagram` は concepts リポジトリのスキルをコピーしたもので、描き方の正本は concepts。`leet-review`・`leet-promote` はこのリポジトリ用に書いたスキルで、ここで直す。
+- `web-lookup` は seiwan が skill-tools で入れてコミットしている既製スキル。更新も seiwan 側で行う（`.skill-tools/` はローカルの絶対パスを含むためコミットしない）。`diagram` は concepts リポジトリのスキルをコピーしたもので、描き方の正本は concepts。`leetcode` はこのリポジトリ用に書いたスキルで、ここで直す。旧 `leet-review`・`leet-promote` スキルと `leet2md.py` はこれに統合したので、`/leet-review` のような呼び出しは使えない（「講評して」「昇格して」と頼むか `/leetcode` を使う）。
 - エージェント向けのルールは [AGENTS.md](AGENTS.md) にまとめている。

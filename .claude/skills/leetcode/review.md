@@ -1,17 +1,8 @@
----
-name: leet-review
-# 規約の正本: AGENTS.md「共通ベースライン」5（AI フィードバックの書き方）。このファイルには講評の手順と観点だけを書く
-# 対になるスキル: leet-promote（講評を経て残す価値が見えた解法を solutions/ へ昇格する）
-description: Reviews the learner's work on a LeetCode/NeetCode problem in problems/{id}/ (problem.md, approach.md, solution-*.py) and appends dated feedback to the "AI 講評" section at the end of each file, giving hints before answers and linking notes/. Use when asked to "講評して", "レビューして", "見て", "添削して", or to check an approach, complexity estimate, or solution for a problem in problems/.
----
+<!-- 規約の正本: AGENTS.md「共通ベースライン」5（AI フィードバックの書き方）。このファイルには講評の手順と観点だけを書く。{今日} は SKILL.md の起動時の情報 -->
 
-# leet-review
+# 講評する（leetcode スキル）
 
 `problems/{id}/` の学習者の作業に講評を書く。`problems/` は Git 外の個人の作業場なので、講評も Git には入らない。
-
-## 起動時の情報
-
-- 今日: !`date +%Y-%m-%d`
 
 ## 手順
 
@@ -41,4 +32,4 @@ description: Reviews the learner's work on a LeetCode/NeetCode problem in proble
 ## 講評の後
 
 - 問題をまたいで使える知識が出てきたら、`notes/` にノートを足すか既存ノートに追記するかを提案する（書き方は [notes/README.md](../../../notes/README.md)）。
-- 解き終えて、別の問題でも使える着眼点や反例付きのハマりどころが揃ったら、`solutions/` への昇格（leet-promote スキル）を提案する。昇格するかは学習者が決める。
+- 解き終えて、別の問題でも使える着眼点や反例付きのハマりどころが揃ったら、`solutions/` への昇格（[promote.md](promote.md)）を提案する。昇格するかは学習者が決める。
