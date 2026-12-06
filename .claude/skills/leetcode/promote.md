@@ -8,7 +8,7 @@
 
 1. **昇格の基準に当てはまるか確かめる**（solutions/AGENTS.md「昇格の基準」）。当てはまらなければ、理由を添えて「昇格しなくてよいのでは」と伝え、ユーザーの判断を待つ。
 2. **既に `solutions/{id}/` があるか確かめる。** あれば新しく作らず書き足す。`authors` に書いた人がいなければ追加し、`updated` を今日にする。`authors` に依頼者がいない解法を大きく書き換えるときは、先に確認する。
-3. **昇格元を読む。** `problems/{id}/` の `problem.md`・`approach.md`・`solution-*.py` と、それぞれの「AI 講評」欄。
+3. **昇格元を読む。** `problems/{id}/` の `problem.md`・`approach.md`・`solution-*.py` と、それぞれの「AI 講評」欄。NeetCode の問題（`nc-{slug}`）は `neetcode-notes/{slug}/`（Git 管理のメモ）も読み、昇格した解法へのリンクをそのメモの「まとめ」に足してよい。
 4. **`solutions/{id}/README.md` を書く。** frontmatter と本文の見出しは solutions/AGENTS.md のとおり。
    - コピーではなく書き直す。学習者の作業メモ・講評のやり取りは、読み手向けの「着眼点」「落とし穴」に組み替える。
    - 問題文は貼らない。URL と自分の言葉の要約2〜3行だけ。
@@ -18,4 +18,4 @@
    - [solutions/README.md](../../../solutions/README.md) の表に1行足す。
    - 関係する `notes/` のノートの「関連問題」に `../../solutions/{id}/README.md` へのリンクを足す（既に問題 URL で載っていれば置き換える）。ノートの `updated` を今日にし、`authors` に書いた人がいなければ追加する。
 7. **`just lint` を実行し、エラーを0にする。**
-8. 作ったファイルを伝える。`problems/{id}/` は消さない（個人の作業場なので、消すかは本人が決める）。
+8. 作ったファイルを伝える。`problems/{id}/` は消さない（個人の作業場なので、消すかは本人が決める）。`neetcode-notes/{slug}/` も消さない（全問の記録）。

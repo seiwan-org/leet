@@ -4,13 +4,14 @@
 
 ## このリポジトリの役割
 
-LeetCode・NeetCode の問題を解いて学ぶ。置き場所はトップフォルダで3つに分ける。
+LeetCode・NeetCode の問題を解いて学ぶ。置き場所はトップフォルダで分ける。
 
 | フォルダ | 役割 | Git |
 | --- | --- | --- |
 | `problems/` | 各自の作業場。問題文・方針・解答・AI 講評 | 管理しない（`.gitignore`） |
 | [solutions/](solutions/README.md) | 昇格した解法。残す価値のある学びだけ | 管理する |
 | [notes/](notes/README.md) | 問題をまたいで使う共通ノート | 管理する |
+| [neetcode-notes/](neetcode-notes/README.md) | NeetCode の問題ごとのメモ（まとめ・別解・提出ごとのメモと講評）。全問の記録 | 管理する。「提出」節は `just log-sync` が同期する |
 | `neetcode-submissions/` | NeetCode の提出コード（GitHub Sync が自動 push） | サブモジュール。手で編集・コミットしない |
 
 **解答言語は Python に固定。** 講評・解説・ノートのコード例もすべて Python で書く（他言語との比較は求められたときだけ）。理由: 言語をまたぐと比較の話が増え、アルゴリズムの学びがぼやける。
@@ -23,7 +24,8 @@ LeetCode・NeetCode の問題を解いて学ぶ。置き場所はトップフォ
 | --- | --- |
 | LeetCode の問題を取得する | [leetcode スキルの fetch.md](.claude/skills/leetcode/fetch.md)（`just lc {slug}`） |
 | NeetCode の問題を取得する | [neetcode スキルの fetch.md](.claude/skills/neetcode/fetch.md)（`just nc {slug}`） |
-| NeetCode の提出を取り込む・解答記録・復習日 | [neetcode スキルの submissions.md](.claude/skills/neetcode/submissions.md)（`just log-sync`・`just log-due`） |
+| NeetCode の提出を取り込む・解答記録・復習日 | [neetcode スキルの submissions.md](.claude/skills/neetcode/submissions.md)（`just log-sync`・`just log-due`・`just log-check`） |
+| NeetCode の問題のまとめ・別解・提出へのメモを書く | [neetcode-notes/AGENTS.md](neetcode-notes/AGENTS.md) |
 | 方針・解答に講評を書く | [leetcode スキルの review.md](.claude/skills/leetcode/review.md)。NeetCode の問題・提出は [neetcode スキルの SKILL.md](.claude/skills/neetcode/SKILL.md)「講評・昇格の差分」も |
 | `solutions/` へ昇格する・書き足す | [solutions/AGENTS.md](solutions/AGENTS.md)、[leetcode スキルの promote.md](.claude/skills/leetcode/promote.md) |
 | ノートを書く | 下の「notes/ の書き方」、[notes/README.md](notes/README.md)「ノートの書き方」 |
@@ -35,9 +37,11 @@ LeetCode・NeetCode の問題を解いて学ぶ。置き場所はトップフォ
 - 講評・昇格の材料として読むのはよい。昇格先は `solutions/`（書き直し。共通ベースライン 4）。
 - Sync の README は NeetCode が生成するので、設定手順などはそこに書かず leet の README「解答記録」に書く。
 
-## 解答記録（problems/log.csv・neetcode スキルの neetlog.py）
+## 解答記録（problems/log.csv・neetcode-notes/・neetcode スキルの neetlog.py）
 
-- 列・復習間隔・NeetCode の設定は README「解答記録」が正本。変えたら `.claude/skills/neetcode/scripts/neetlog.py` も同じコミットで直す
+- 列・復習間隔・NeetCode の設定は README「解答記録」、メモの同期の規則は [neetcode スキルの submissions.md](.claude/skills/neetcode/submissions.md) が正本。変えたら `.claude/skills/neetcode/scripts/neetlog.py` も同じコミットで直す
+- `just log-sync` は `log.csv` に加えて `neetcode-notes/{slug}/README.md` の「提出」節も同期する。Git 管理のファイルが変わるので、`git diff neetcode-notes` で確かめてからコミットする。要対応は `just log-check`
+- `neetcode-notes/` のマーカー行（`<!-- nc-sub ... -->`）とその下のリンク行はツールが管理する。手でもエージェントでも書き換えない。ほかは手で書く
 - `problems/log.csv` は各自の記録（Git 外）。手で書いた列（`minutes`・`help`・`confidence`・`next_review`・`note`）は依頼がない限り書き換えない。行を足すのは `just log-sync` に任せる
 - 講評や復習の相談を受けたら `just log-due` の結果と `note` を材料にしてよい
 
@@ -47,7 +51,7 @@ LeetCode・NeetCode の問題を解いて学ぶ。置き場所はトップフォ
   - `problem.md` — 問題文。末尾に「AI 講評」欄（問題の着眼点・典型パターン・関連問題）
   - `approach.md` — 解答方針の検討メモ。方針を複数並べられる。末尾に「AI 講評」欄
   - `solution-{名前}.py` — 最終コード。解き方ごとに 1 ファイル（例: `solution-1.py`, `solution-hashmap.py`）。末尾のコメントブロックが「AI 講評」欄
-- Git 管理のファイル（`solutions/`・`notes/`・README など）から `problems/` へリンクしない。理由: ほかの人の環境ではリンク切れになる。問題へは URL か `solutions/` でリンクする。
+- Git 管理のファイル（`solutions/`・`notes/`・`neetcode-notes/`・README など）から `problems/` へリンクしない。理由: ほかの人の環境ではリンク切れになる。問題へは URL か `solutions/` でリンクする。
 - `problems/` のファイルは依頼がない限り消さない。昇格した後も残す。
 
 ## notes/ の書き方
@@ -95,9 +99,9 @@ concepts・design・leet・zenn の4リポジトリで同じ文面を置く。�
 
 | 項目 | leet での扱い |
 | --- | --- |
-| 2. 共有物 | `solutions/`・`notes/` |
+| 2. 共有物 | `solutions/`・`notes/`・`neetcode-notes/` |
 | 2. 個人の作業場 | `problems/`（`.gitignore`。講評もここに書くので Git に入らない） |
 | 2. `temp/` | 参照用の持ち込み置き場・生成物。編集しない |
-| 3. 作成者 | `solutions/{id}/README.md`（[solutions/AGENTS.md](solutions/AGENTS.md)）と `notes/` の各ノートに `authors`・`created`・`updated` |
-| 4. 昇格 | `problems/{id}/` → `solutions/{id}/`（[leetcode スキルの promote.md](.claude/skills/leetcode/promote.md)） |
-| 5. AI フィードバック | `problems/` の各ファイル末尾の「AI 講評」欄（[leetcode スキルの review.md](.claude/skills/leetcode/review.md)） |
+| 3. 作成者 | `solutions/{id}/README.md`（[solutions/AGENTS.md](solutions/AGENTS.md)）・`neetcode-notes/{slug}/README.md`（[neetcode-notes/AGENTS.md](neetcode-notes/AGENTS.md)）と `notes/` の各ノートに `authors`・`created`・`updated` |
+| 4. 昇格 | `problems/{id}/` → `solutions/{id}/`（[leetcode スキルの promote.md](.claude/skills/leetcode/promote.md)）。NeetCode の問題は `neetcode-notes/{slug}/` も昇格元 |
+| 5. AI フィードバック | `problems/` の各ファイル末尾の「AI 講評」欄（[leetcode スキルの review.md](.claude/skills/leetcode/review.md)）。NeetCode の提出への講評は `neetcode-notes/{slug}/README.md` の各提出節の「AI 講評」に追記 |

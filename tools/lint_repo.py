@@ -3,16 +3,16 @@
 # requires-python = ">=3.11"
 # dependencies = ["pyyaml"]
 # ///
-"""Lint the layout rules of this repository (solutions/ and notes/).
+"""Lint the layout rules of this repository (solutions/, notes/ and neetcode-notes/).
 
 Usage:
     uv run tools/lint_repo.py [--strict]
 
-The rules are copied from AGENTS.md, solutions/AGENTS.md and notes/README.md.
+The rules are copied from AGENTS.md, solutions/AGENTS.md, notes/README.md and neetcode-notes/AGENTS.md.
 Those files are the source of truth: when a rule changes there, change this script too.
 
 Checks:
-    - root / solutions have AGENTS.md and CLAUDE.md; CLAUDE.md is only `@./AGENTS.md`
+    - root / solutions / neetcode-notes have AGENTS.md and CLAUDE.md; CLAUDE.md is only `@./AGENTS.md`
     - the first line of the root AGENTS.md links README.md
     - no AGENTS.md / CLAUDE.md below solutions/ and notes/
     - problems/ is not tracked by git (`git ls-files problems` is empty)
@@ -23,7 +23,10 @@ Checks:
     - every solution is listed in solutions/README.md
     - notes/{分類}/{topic}.md: 分類 is python / patterns / algorithms, kebab-case names,
       frontmatter authors / created / updated, listed in notes/README.md
-    - relative Markdown links resolve (root *.md, solutions/, notes/, and the *.md of the repo's own
+    - neetcode-notes/{slug}/: slug is kebab-case, holds README.md and kebab-case *.py / *.md only,
+      README.md frontmatter authors / created / updated / source / difficulty (empty or Easy / Medium / Hard),
+      has a `## 提出` heading, listed in neetcode-notes/README.md
+    - relative Markdown links resolve (root *.md, solutions/, notes/, neetcode-notes/, and the *.md of the repo's own
       skills .claude/skills/leetcode/ and neetcode/) and never point into problems/
 
 `problems/`, `temp/` and the rest of `.claude/` are not checked.
@@ -49,6 +52,8 @@ SOLUTION_DIR = re.compile(r"^(\d{4}|nc)(-[a-z0-9]+)+$")
 NOTE_GROUPS = {"python", "patterns", "algorithms"}
 AUTHOR_KEYS = ("authors", "created", "updated")
 SOLUTION_KEYS = AUTHOR_KEYS + ("source", "difficulty", "patterns")
+MEMO_KEYS = AUTHOR_KEYS + ("source", "difficulty")
+MEMO_SECTION = "## 提出"  # neetcode スキルの scripts/neetlog.py が節を足す見出し
 DIFFICULTIES = {"Easy", "Medium", "Hard"}
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 INLINE_CODE_RE = re.compile(r"`[^`]*`")
@@ -110,7 +115,7 @@ class Linter:
     def check_rule_files(self):
         if not (self.root / "README.md").exists():
             self.err(self.root, 0, "必須ファイル README.md が無い")
-        for folder in (self.root, self.root / "solutions"):
+        for folder in (self.root, self.root / "solutions", self.root / "neetcode-notes"):
             for name in RULE_FILES:
                 if not (folder / name).exists():
                     self.err(folder, 0, f"必須ファイル {name} が無い")
@@ -122,10 +127,10 @@ class Linter:
             lines = [l for l in agents.read_text(encoding="utf-8").splitlines() if l.strip()]
             if not lines or "](README.md)" not in lines[0]:
                 self.err(agents, 1, "AGENTS.md の冒頭の行で README.md を指す（共通ベースライン 1）")
-        for top, pattern in (("solutions", "*/**/"), ("notes", "**/")):
+        for top, pattern in (("solutions", "*/**/"), ("notes", "**/"), ("neetcode-notes", "*/**/")):
             for name in RULE_FILES:
                 for path in sorted((self.root / top).glob(f"{pattern}{name}")):
-                    self.err(path, 0, f"{name} はルートと solutions/ にだけ置く")
+                    self.err(path, 0, f"{name} はルートと solutions/・neetcode-notes/ の直下にだけ置く")
 
     def check_problems_untracked(self):
         try:
@@ -203,10 +208,45 @@ class Linter:
                 if (data := self.frontmatter(note)) is not None:
                     self.check_keys(note, data, AUTHOR_KEYS)
 
+    def check_neetcode_notes(self):
+        notes = self.root / "neetcode-notes"
+        index = notes / "README.md"
+        if not index.exists():
+            self.err(notes, 0, "必須ファイル README.md が無い")
+        index_text = index.read_text(encoding="utf-8") if index.exists() else ""
+        for folder in self.children(notes):
+            if folder.is_file():
+                if folder.name not in ("README.md",) + RULE_FILES:
+                    self.err(folder, 0, "neetcode-notes/ 直下には README.md・AGENTS.md・CLAUDE.md と問題フォルダだけを置く")
+                continue
+            if not KEBAB.match(folder.name):
+                self.err(folder, 0, "フォルダ名は NeetCode のスラッグ（英小文字のケバブケース）にする")
+            if f"]({folder.name}/README.md)" not in index_text:
+                self.err(index, 0, f"{folder.name} が一覧に無い（just log-sync で足す）")
+            for path in self.children(folder):
+                if path.name == "README.md" or (
+                    path.is_file() and path.suffix in (".py", ".md") and KEBAB.match(path.stem)
+                ):
+                    continue
+                self.err(path, 0, "メモのフォルダに置けるのは README.md とケバブケースの *.py・*.md だけ")
+            readme = folder / "README.md"
+            if not readme.exists():
+                self.err(folder, 0, "必須ファイル README.md が無い")
+                continue
+            if (data := self.frontmatter(readme)) is not None:
+                self.check_keys(readme, data, MEMO_KEYS)
+                if "source" in data and not re.match(r"^https?://", str(data["source"])):
+                    self.err(readme, 1, "frontmatter の source は問題の URL にする")
+                if data.get("difficulty") not in DIFFICULTIES | {None, ""}:
+                    self.err(readme, 1, "frontmatter の difficulty は空か Easy / Medium / Hard にする")
+            lines = readme.read_text(encoding="utf-8").splitlines()
+            if MEMO_SECTION not in (l.rstrip() for l in lines):
+                self.err(readme, 0, f"「{MEMO_SECTION}」見出しが無い（同期が提出の節を足せない）")
+
     def check_links(self):
         problems = (self.root / "problems").resolve()
         files = sorted(self.root.glob("*.md"))
-        for top in ("solutions", "notes") + LINKED_SKILLS:
+        for top in ("solutions", "notes", "neetcode-notes") + LINKED_SKILLS:
             files += sorted((self.root / top).rglob("*.md"))  # まだ無いフォルダは空になるだけ
         for path in files:
             in_fence = False
@@ -232,6 +272,8 @@ class Linter:
             self.check_solutions()
         if (self.root / "notes").is_dir():
             self.check_notes()
+        if (self.root / "neetcode-notes").is_dir():
+            self.check_neetcode_notes()
         self.check_links()
 
 

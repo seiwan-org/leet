@@ -2,7 +2,7 @@
 
 # solutions の書き方
 
-`problems/`（Git 外の個人の作業場）から、残す価値のある学びだけを昇格して置く。正解集ではない。昇格の手順は [leetcode スキルの promote.md](../.claude/skills/leetcode/promote.md)。
+`problems/`（Git 外の個人の作業場）から、残す価値のある学びだけを昇格して置く。NeetCode の問題は [neetcode-notes/](../neetcode-notes/AGENTS.md)（Git 管理の全問のメモ）も昇格元にする。正解集ではない。昇格の手順は [leetcode スキルの promote.md](../.claude/skills/leetcode/promote.md)。
 
 ## 昇格の基準
 
