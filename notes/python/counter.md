@@ -1,3 +1,9 @@
+---
+authors: [seiwan]
+created: 2026-11-08
+updated: 2026-11-08
+---
+
 # Counter（要素の個数を数える）
 
 `collections.Counter` は **「要素 → 出現回数」を数える dict** 。

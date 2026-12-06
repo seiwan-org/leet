@@ -1,3 +1,9 @@
+---
+authors: [seiwan]
+created: 2026-10-24
+updated: 2026-12-06
+---
+
 # 配列のソート
 
 ## 基本
@@ -45,4 +51,4 @@ pairs = sorted((v, i) for i, v in enumerate(nums))       # [(10, 1), (20, 2), (3
 
 ## 関連問題
 
-- [0001 Two Sum](../../problems/0001-two-sum/) — ソート + 二ポインタで解く場合はインデックスを保持する必要がある
+- [0001 Two Sum](../../solutions/0001-two-sum/README.md) — ソート + 二ポインタで解く場合はインデックスを保持する必要がある

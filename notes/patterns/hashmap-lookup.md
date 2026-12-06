@@ -1,3 +1,9 @@
+---
+authors: [seiwan]
+created: 2026-10-24
+updated: 2026-12-06
+---
+
 # 「見たものを覚えておく」ハッシュマップ
 
 ## こういう問題に効く
@@ -59,4 +65,4 @@ i = 0 で `need = 3` を自分自身と取り違えないのは「問い合わ�
 
 ## 関連問題
 
-- [0001 Two Sum](../../problems/0001-two-sum/)
+- [0001 Two Sum](../../solutions/0001-two-sum/README.md)

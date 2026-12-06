@@ -1,3 +1,9 @@
+---
+authors: [seiwan]
+created: 2026-11-08
+updated: 2026-12-06
+---
+
 # 実行時間・メモリの数値の目安（Runtime 100ms / Memory 18MB をどう読むか）
 
 LeetCode の提出結果に出る `Runtime: 52 ms` `Memory: 18.3 MB` や `Beats 63%` を、どう評価すればいいかの目安。
@@ -53,7 +59,7 @@ Python（CPython）の素朴なループ 1 回はだいたい **50〜100 ナノ�
 | 〜10^5〜10^6 | O(n log n)、O(n) | ソート、二分探索、ハッシュマップ、二ポインタ |
 | 〜10^9 以上 | O(log n)、O(√n)、O(1) | 二分探索、数学 |
 
-- 例: [Two Sum](../../problems/0001-two-sum/) は `n ≤ 10^4` → O(n^2) だと 5×10^7 ペアで数秒。O(n log n) か O(n) が想定
+- 例: [Two Sum](../../solutions/0001-two-sum/README.md) は `n ≤ 10^4` → O(n^2) だと 5×10^7 ペアで数秒。O(n log n) か O(n) が想定
 - `n ≤ 10^5` なのに二重ループを書いていたら、ほぼ確実に TLE
 - LeetCode の時間制限は**非公開**で、全テストケースの合計で判定される。上の表は「余裕を持って通る」目安
 
@@ -121,5 +127,5 @@ LeetCode の Memory はプロセス全体の使用量なので、**Python イン
 
 ## 関連問題
 
-- [0001 Two Sum](../../problems/0001-two-sum/) — `n ≤ 10^4` なので O(n^2) は 5×10^7 回で危険。ハッシュマップ O(n) なら n = 2000 で約 0.6ms（総当たりは約 180ms）
-- [0004 Median of Two Sorted Arrays](../../problems/0004-median-of-two-sorted-arrays/) — 結合すれば O(m+n) でも実際は十分速いが、問題の要求は O(log(m+n))
+- [0001 Two Sum](../../solutions/0001-two-sum/README.md) — `n ≤ 10^4` なので O(n^2) は 5×10^7 回で危険。ハッシュマップ O(n) なら n = 2000 で約 0.6ms（総当たりは約 180ms）
+- [0004 Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) — 結合すれば O(m+n) でも実際は十分速いが、問題の要求は O(log(m+n))

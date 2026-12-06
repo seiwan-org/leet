@@ -1,3 +1,9 @@
+---
+authors: [seiwan]
+created: 2026-11-08
+updated: 2026-12-06
+---
+
 # 二分探索
 
 ## 仕組み
@@ -40,4 +46,4 @@ bisect_right(a, 2)  # 4  … 2 より大きいものが初めて現れる位置
 
 ## 関連問題
 
-- [0004 Median of Two Sorted Arrays](../../problems/0004-median-of-two-sorted-arrays/) — 分割位置を二分探索する
+- [0004 Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) — 分割位置を二分探索する

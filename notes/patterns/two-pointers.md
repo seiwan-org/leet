@@ -1,3 +1,9 @@
+---
+authors: [seiwan]
+created: 2026-10-24
+updated: 2026-12-06
+---
+
 # 二ポインタ（尺取り法）— ソート済み配列の両端から寄せる
 
 ## こういう問題に効く
@@ -98,4 +104,4 @@ def pair_with_sum(a: list[int], target: int) -> tuple[int, int] | None:
 
 ## 関連問題
 
-- [0001 Two Sum](../../problems/0001-two-sum/) — ソート + 二ポインタでも解ける（元インデックスの保持が必要）
+- [0001 Two Sum](../../solutions/0001-two-sum/README.md) — ソート + 二ポインタでも解ける（元インデックスの保持が必要）

@@ -1,3 +1,9 @@
+---
+authors: [seiwan]
+created: 2026-10-24
+updated: 2026-12-06
+---
+
 # スタック（list で扱う）
 
 スタックは **後に入れたものから先に取り出す（LIFO: Last In, First Out）** データ構造。
@@ -101,4 +107,4 @@ if not q:        # 空判定も list と同じ書き方
 
 ## 関連問題
 
-- [nc Valid Parentheses](../../problems/nc-validate-parentheses/) — 入れ子・対応関係の典型
+- [nc Valid Parentheses](https://neetcode.io/problems/validate-parentheses) — 入れ子・対応関係の典型

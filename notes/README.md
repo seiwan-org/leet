@@ -41,4 +41,14 @@
 ## ノートの書き方
 
 - 1 ファイル 1 トピック。ファイル名は英語の kebab-case（例: `two-pointers.md`）
-- 末尾に「関連問題」を置き、`problems/` のフォルダへリンクする
+- 先頭に frontmatter を付ける。`authors` は書いた人（`git config user.name`）で、書き足した人を追加していく。`updated` は中身を直した日
+
+  ```yaml
+  ---
+  authors: [seiwan]
+  created: 2026-12-06
+  updated: 2026-12-06
+  ---
+  ```
+
+- 末尾に「関連問題」を置き、[solutions/](../solutions/README.md) の解法か問題の URL へリンクする。`problems/` は Git 外の個人の作業場なので、リンクしない（ほかの人の環境ではリンク切れになる）

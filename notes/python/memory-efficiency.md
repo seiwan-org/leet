@@ -1,3 +1,9 @@
+---
+authors: [seiwan]
+created: 2026-11-08
+updated: 2026-12-06
+---
+
 # メモリ効率（空間計算量と Python のオブジェクトサイズ）
 
 LeetCode で「空間計算量 O(1) で」「Memory Limit Exceeded」と言われたときに見直すポイント。
@@ -137,7 +143,7 @@ LeetCode では基本は時間優先でよく、「空間 O(1) で」と指定�
 
 ## 関連問題
 
-- [0001 Two Sum](../../problems/0001-two-sum/) — ハッシュマップで O(n) 空間を使って時間を O(n) に。ソート + 二ポインタなら追加の辞書は不要
-- [0004 Median of Two Sorted Arrays](../../problems/0004-median-of-two-sorted-arrays/) — 2 つを結合したリストを作ると O(m+n) 空間。二分探索なら O(1)
-- [nc Buy and Sell Crypto](../../problems/nc-buy-and-sell-crypto/) — 「これまでの最安値」を変数 1 つで持てば O(1) 空間
-- [nc Validate Parentheses](../../problems/nc-validate-parentheses/) — スタックで O(n) 空間が必要な例
+- [0001 Two Sum](../../solutions/0001-two-sum/README.md) — ハッシュマップで O(n) 空間を使って時間を O(n) に。ソート + 二ポインタなら追加の辞書は不要
+- [0004 Median of Two Sorted Arrays](https://leetcode.com/problems/median-of-two-sorted-arrays/) — 2 つを結合したリストを作ると O(m+n) 空間。二分探索なら O(1)
+- [nc Buy and Sell Crypto](https://neetcode.io/problems/buy-and-sell-crypto) — 「これまでの最安値」を変数 1 つで持てば O(1) 空間
+- [nc Validate Parentheses](https://neetcode.io/problems/validate-parentheses) — スタックで O(n) 空間が必要な例

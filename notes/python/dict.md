@@ -1,3 +1,9 @@
+---
+authors: [seiwan]
+created: 2026-11-08
+updated: 2026-12-06
+---
+
 # dict（マップ / ハッシュマップ）
 
 `dict` は **キー → 値** の対応を持つ入れ物。他の言語の `Map` / `HashMap` / 連想配列にあたる。
@@ -199,5 +205,5 @@ nums = [int(x) for x in "1 2 3".split()]
 
 ## 関連問題
 
-- [0001. Two Sum](../../problems/0001-two-sum/) — 値 → インデックスの dict で O(n)
-- [Valid Parentheses (NeetCode)](../../problems/nc-validate-parentheses/) — 括弧の対応表
+- [0001. Two Sum](../../solutions/0001-two-sum/README.md) — 値 → インデックスの dict で O(n)
+- [Valid Parentheses (NeetCode)](https://neetcode.io/problems/validate-parentheses) — 括弧の対応表
