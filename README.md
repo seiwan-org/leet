@@ -28,6 +28,52 @@ LeetCode（<https://leetcode.com>）・NeetCode の問題を Python で解いて
 5. AI に講評を頼む（`leet-review` スキル）。各ファイル末尾の「AI 講評」欄に追記してもらう
 6. 残す価値がある解法は `solutions/` へ昇格する（`leet-promote` スキル）。問題文は入れず、学びを書き直して置く
 7. 問題をまたいで使える知識（Python の書き方・解き方のパターン・アルゴリズムの仕組み）は [notes/](notes/README.md) にまとめる
+8. NeetCode で解いたら、結果・所要時間・自信度を記録して復習日を決める（下の「解答記録」）
+
+## 解答記録（NeetCode）
+
+NeetCode の GitHub Sync が残すのは**コードと提出日時だけ**で、正解したか・何分かかったか・ヒントを見たかは残らない。そこで、提出ごとに 1 行の記録を `problems/log.csv`（Git 外。各自のもの）に付け、自信度から次の復習日を決める。
+
+### 1. NeetCode の GitHub Sync を設定する（最初に 1 回）
+
+1. <https://neetcode.io/profile/github> で GitHub アカウントを連携する。提出用のリポジトリ（既定名 `neetcode-submissions`）が自分の GitHub に作られる
+2. 同じページで次のように設定する
+   - **Auto-commit**: オン（提出のたびに自動で push）
+   - **Status filter**: **Accepted only**。理由: 「ファイルがある = 正解した」と読めるようになり、`log-sync` が結果欄を `AC` で埋められる。All のままだと不正解の提出も混ざり、どれが正解か区別できない
+   - 過去の提出も入れたいときは **Bulk Sync** を押す
+3. このリポジトリの `neetcode-submissions/` は seiwan の提出リポジトリを指している。ほかの人は自分の提出リポジトリを手元に clone し、`--repo` で渡す（サブモジュールの参照は変えない）
+
+   ```sh
+   git clone https://github.com/{自分のユーザー名}/neetcode-submissions.git temp/my-neetcode-submissions
+   just log-sync --repo temp/my-neetcode-submissions   # このときは submodule の更新は空振りしてよい
+   ```
+
+### 2. 記録する
+
+```sh
+just log-sync   # 新しい提出を problems/log.csv に 1 行ずつ足す（日付・問題・submission・result=AC は自動）
+just log-due    # 記入待ちの行と、復習日が来た問題を出す
+```
+
+`log-sync` のあと、`problems/log.csv` をエディタか表計算ソフトで開き、空欄を埋める。
+
+| 列 | 中身 | 誰が埋めるか |
+| --- | --- | --- |
+| `date` | 提出日（Sync の commit 日） | 自動 |
+| `problem` | NeetCode のスラッグ | 自動 |
+| `submission` | `submission-N`。紙やほかの場所で解き直した行を手で足すときは空でよい | 自動 |
+| `result` | `AC` / `WA` / `TLE` など。Status filter が All なら `--all-status` で空にして手で書く | 自動（Accepted only のとき） |
+| `minutes` | 解き終わるまでの分数 | 手で |
+| `help` | `none` / `hint` / `solution`（何を見たか） | 手で |
+| `confidence` | 1〜5。5 = 何も見ずにすぐ書ける | 手で |
+| `next_review` | 次に解き直す日。空なら `confidence` から計算する（1→1日後、2→3日後、3→7日後、4→14日後、5→30日後） | 空でよい。決めたいときだけ手で |
+| `note` | 計算量、つまずいた所など | 手で（任意） |
+
+- 記入待ちに出るのは、問題ごとの**最新の行**だけ。同じ問題を何度か出し直したときは最後の行だけ埋めればよい
+- 復習日が来たら NeetCode で解き直す。提出すれば次の `log-sync` で行が増えるので、また埋める
+- 実行時間・メモリの順位は記録しない。理由: 実行のたびに大きく揺れ、面接で問われる力とも関係が薄い。代わりに `note` に計算量（例: `O(n) / O(n)`）を書く
+
+参考にしたやり方: 表に「試した日・解けるまでの時間・次に解く日」を付ける方法（[LeetCode Discuss](https://leetcode.com/discuss/general-discussion/1124635/How-to-LeetCode:-What-I-Learned-from-a-Year-of-LeetCoding-Challenge-Problems)）、自信度で復習間隔を決める方法（[Leetcode2ankiPlus](https://github.com/UjjwalSharma01/Leetcode2ankiPlus)・[LeetSRS](https://leetsrs.com/blog/spaced-repetition-for-leetcode)）。どちらも LeetCode 用で NeetCode では動かないので、Sync の履歴から行を作る形にした。
 
 ## フォルダ構成
 
@@ -38,6 +84,7 @@ problems/                   Git 外。各自の作業場
     ├── approach.md         解答方針の検討 + AI 講評
     ├── solution-1.py       解法 1 のコード + AI 講評
     └── solution-hashmap.py 解法 2 のコード + AI 講評
+problems/log.csv            NeetCode の解答記録（just log-sync で行が増える）
 solutions/                  昇格した解法（一覧は solutions/README.md）
 └── 0001-two-sum/
     ├── README.md           着眼点・解法の比較・落とし穴
@@ -51,6 +98,8 @@ notes/                      共通ノート（索引は notes/README.md）
 ## 検査
 
 ```sh
+just log-sync  # NeetCode の新しい提出を problems/log.csv に足す
+just log-due   # 記入待ちの行と復習日が来た問題
 just lint      # solutions/・notes/ の frontmatter・一覧・リンク、problems/ が Git に入っていないこと
 ```
 

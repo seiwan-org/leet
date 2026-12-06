@@ -31,6 +31,13 @@ LeetCode・NeetCode の問題を解いて学ぶ。置き場所はトップフォ
 - NeetCode の GitHub Sync が [fdshg693/neetcode-submissions](https://github.com/fdshg693/neetcode-submissions) へ自動で push する。中のファイルは編集・コミットしない。理由: 手で足したコミットは Sync の push と衝突する。
 - 最新を取り込むときは `git submodule update --remote neetcode-submissions` で参照を進め、leet でコミットする。
 - 講評・昇格の材料として読むのはよい。昇格先は `solutions/`（書き直し。共通ベースライン 4）。
+- Sync の README は NeetCode が生成するので、設定手順などはそこに書かず leet の README「解答記録」に書く。
+
+## 解答記録（problems/log.csv・tools/neetlog.py）
+
+- 列・復習間隔・NeetCode の設定は README「解答記録」が正本。変えたら `tools/neetlog.py` も同じコミットで直す
+- `problems/log.csv` は各自の記録（Git 外）。手で書いた列（`minutes`・`help`・`confidence`・`next_review`・`note`）は依頼がない限り書き換えない。行を足すのは `just log-sync` に任せる
+- 講評や復習の相談を受けたら `just log-due` の結果と `note` を材料にしてよい
 
 ## problems/（Git 外の作業場）
 
